@@ -1,0 +1,857 @@
+/* ===== ESTILOS GENERALES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #6a0dad;
+    --primary-light: #9b59b6;
+    --primary-dark: #4b0082;
+    --secondary-color: #8e44ad;
+    --white: #ffffff;
+    --light-gray: #f8f8f8;
+    --medium-gray: #e0e0e0;
+    --dark-gray: #333333;
+    --text-color: #2c3e50;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: var(--white);
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.1;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+.student-info {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+.student-info p {
+    margin: 5px 0;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    background-color: var(--primary-light);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-item {
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-item.active {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border-color: var(--white);
+    font-weight: 600;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    padding: 40px 0;
+    background-color: #f9f9f9;
+    min-height: calc(100vh - 300px);
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--primary-light);
+    position: relative;
+    font-weight: 700;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background-color: var(--primary-dark);
+}
+
+.exercise-section {
+    margin-bottom: 60px;
+}
+
+/* ===== EXERCISE CARD ===== */
+.exercise-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.exercise-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.exercise-title {
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.exercise-title i {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+}
+
+/* ===== PROBLEM STATEMENT ===== */
+.problem-statement {
+    background-color: var(--light-gray);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid var(--medium-gray);
+    border-left: 4px solid var(--info-color);
+}
+
+.problem-note {
+    background-color: #e8f4fc;
+    border-left: 4px solid var(--info-color);
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.problem-note i {
+    color: var(--info-color);
+    margin-top: 3px;
+}
+
+/* ===== MATH EXPRESSIONS ===== */
+.math-expression {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid #e0e0e0;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+}
+
+.math-expression.large {
+    font-size: 1.6rem;
+    padding: 25px;
+}
+
+.math-expression.final {
+    background-color: #e8f6ef;
+    border-color: var(--success-color);
+    color: #1d8348;
+    font-weight: 600;
+}
+
+.math-inline {
+    display: inline-block;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.2rem;
+    background-color: #f5f5f5;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.fraction {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    margin: 0 3px;
+}
+
+.fraction sup, .fraction sub {
+    display: block;
+    font-size: 0.8em;
+    line-height: 1.2;
+}
+
+.fraction sup {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+}
+
+.fraction sub {
+    padding-top: 1px;
+}
+
+.absolute-value {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 0 2px;
+}
+
+/* ===== MATH DERIVATION ===== */
+.math-derivation {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border-left: 4px solid var(--primary-light);
+}
+
+.derivation-step {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    min-height: 40px;
+    padding: 5px 0;
+}
+
+.derivation-step span:first-child {
+    min-width: 80px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.derivation-step span:last-child {
+    flex: 1;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.3rem;
+    margin-left: 20px;
+}
+
+/* ===== STEPS ===== */
+.step {
+    margin-bottom: 30px;
+    padding: 25px;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    position: relative;
+}
+
+.step-title {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: var(--white);
+    border-radius: 50%;
+    margin-right: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 8px rgba(106, 13, 173, 0.3);
+}
+
+/* ===== METHOD EXPLANATION ===== */
+.method-explanation {
+    background-color: #f0e6ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #d9c3ff;
+}
+
+.method-step {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    gap: 15px;
+}
+
+.method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ===== COEFFICIENTS ===== */
+.coefficients-system {
+    background-color: #f8f0ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #e6d6ff;
+}
+
+.coefficient-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #d9c3ff;
+}
+
+.coefficient-row:last-child {
+    border-bottom: none;
+}
+
+.coefficient-term {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.coefficients-result {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 25px 0;
+}
+
+.coefficient-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 80px;
+    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.2);
+}
+
+.coeff-letter {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.coeff-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* ===== INTEGRALS LIST ===== */
+.integrals-list {
+    background-color: #e8f4f8;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #cce7f5;
+}
+
+.integral-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #b3d9ec;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 1.3rem;
+}
+
+.integral-item:last-child {
+    border-bottom: none;
+}
+
+/* ===== IMPORTANT NOTE ===== */
+.important-note {
+    background-color: #fff8e1;
+    border-left: 4px solid var(--warning-color);
+    padding: 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.important-note i {
+    color: var(--warning-color);
+    font-size: 1.5rem;
+    margin-top: 3px;
+}
+
+/* ===== GRAPH CONTAINER ===== */
+.graph-container {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eaeaea;
+}
+
+.graph-title {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.graph-image {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease;
+}
+
+.graph-image:hover {
+    transform: scale(1.01);
+}
+
+.graph-caption {
+    color: #666;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.graph-caption i {
+    color: var(--primary-color);
+}
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+    background-color: #2d2d2d;
+    color: #f8f8f8;
+    padding: 25px;
+    border-radius: 8px;
+    margin: 20px 0;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border: 1px solid #444;
+    position: relative;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.code-block::before {
+    content: "Octave";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.copy-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(106, 13, 173, 0.2);
+}
+
+.copy-btn:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(106, 13, 173, 0.3);
+}
+
+.copy-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== INSTRUCTIONS ===== */
+.instructions-box {
+    background: linear-gradient(135deg, #f8f0ff, #e6f7ff);
+    padding: 30px;
+    border-radius: 12px;
+    margin: 40px 0;
+    border: 2px solid var(--primary-light);
+}
+
+.instructions-title {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.instructions-title i {
+    color: var(--primary-color);
+}
+
+.instructions-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.instruction {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.instruction-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.instruction p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.instruction a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.instruction a:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESULT BOX ===== */
+.result-box {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: var(--white);
+    padding: 35px;
+    border-radius: 15px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 10px 30px rgba(106, 13, 173, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.result-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(circle at 90% 90%, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+}
+
+.result-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.result-content {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.result-title {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.final-result {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+}
+
+.final-result-alt {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+.result-explanation {
+    opacity: 0.9;
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-section {
+    text-align: center;
+}
+
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-section h4 i {
+    color: var(--primary-light);
+}
+
+.footer-section p {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+.copyright {
+    text-align: center;
+    opacity: 0.7;
+    font-size: 0.9rem;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 20px;
+}
+
+#current-date {
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .exercise-title {
+        font-size: 1.5rem;
+    }
+    
+    .math-expression {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+    
+    .math-expression.large {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-item {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+    
+    .exercise-card {
+        padding: 25px;
+    }
+    
+    .result-box {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .final-result {
+        font-size: 1.7rem;
+    }
+    
+    .instructions-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .exercise-title {
+        font-size: 1.3rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .derivation-step {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .derivation-step span:first-child {
+        min-width: auto;
+    }
+    
+    .derivation-step span:last-child {
+        margin-left: 0;
+    }
+    
+    .coefficients-result {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
